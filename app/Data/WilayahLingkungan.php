@@ -111,6 +111,31 @@ class WilayahLingkungan
                 'St. Theresia Tegalsari',
                 'St. Lukas Somodaran',
             ],
+            'Sang Timur (Paroki Administratif Maguwo)' => [
+                'St. Antonius',
+                'St. Stefanus',
+                'St. Gregorius',
+                'St. Bartholomeus',
+            ],
+            'Loyola (Paroki Administratif Maguwo)' => [
+                'St. Gabriel',
+                'St. Elisabeth',
+                'St. Fransiskus Asisi',
+                'St. Clara',
+                'St. Yohanes Pemandi',
+            ],
+            'Don Bosco (Paroki Administratif Maguwo)' => [
+                'St. Petrus',
+                'St. Paulus',
+                'St. Monica',
+                'St. Theresia',
+            ],
+            'Yoh. De Britto (Paroki Administratif Maguwo)' => [
+                'St. Yusuf',
+                'Brayat Minulya',
+                'St. Maria Immaculata',
+                'St. Maria Assumpta',
+            ],
         ];
     }
 }

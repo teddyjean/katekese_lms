@@ -62,6 +62,7 @@
     @forelse($batches as $batch)
         @php
             $canManageBatch = \Illuminate\Support\Facades\Gate::allows('manage', $batch) && $batch->status !== 'completed';
+            $canDeleteEmptyBatch = \Illuminate\Support\Facades\Gate::allows('delete', $batch) && $batch->katekis_count === 0;
         @endphp
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 {{ $batch->status === 'completed' ? 'bg-emerald-50/60' : ($batch->status === 'archived' ? 'bg-gray-50/60' : '') }}">
             <div class="flex items-start justify-between gap-2 mb-2">
@@ -97,6 +98,16 @@
                    class="flex-1 text-center text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 px-2.5 py-2 rounded-lg transition-colors">
                     Edit
                 </a>
+                @endif
+                @if($canDeleteEmptyBatch)
+                <form method="POST" action="{{ route('admin.batches.destroy', $batch) }}"
+                      onsubmit="return confirm('Hapus kelas {{ $batch->name }}? Kelas ini belum punya katekis pengajar.')">
+                    @csrf @method('DELETE')
+                    <button type="submit"
+                            class="text-xs font-medium bg-red-50 text-red-600 hover:bg-red-100 px-2.5 py-2 rounded-lg transition-colors">
+                        Hapus
+                    </button>
+                </form>
                 @endif
             </div>
         </div>
@@ -146,6 +157,7 @@
                 <td class="px-5 py-3.5">
                     @php
                         $canManageBatch = \Illuminate\Support\Facades\Gate::allows('manage', $batch) && $batch->status !== 'completed';
+                        $canDeleteEmptyBatch = \Illuminate\Support\Facades\Gate::allows('delete', $batch) && $batch->katekis_count === 0;
                     @endphp
                     <div class="flex items-center gap-1.5">
                         <a href="{{ route('admin.batches.show', $batch) }}"
@@ -160,6 +172,16 @@
                            class="text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 px-2.5 py-1 rounded-lg transition-colors">
                             Edit
                         </a>
+                        @endif
+                        @if($canDeleteEmptyBatch)
+                        <form method="POST" action="{{ route('admin.batches.destroy', $batch) }}"
+                              onsubmit="return confirm('Hapus kelas {{ $batch->name }}? Kelas ini belum punya katekis pengajar.')">
+                            @csrf @method('DELETE')
+                            <button type="submit"
+                                    class="text-xs font-medium bg-red-50 text-red-600 hover:bg-red-100 px-2.5 py-1 rounded-lg transition-colors">
+                                Hapus
+                            </button>
+                        </form>
                         @endif
                     </div>
                 </td>

@@ -75,6 +75,7 @@ class MaterialController extends Controller
     public function show(Material $material)
     {
         $material->load(['batch', 'assignments', 'tests']);
+        $material->loadCount('messages');
         $canManage = Gate::allows('manage', $material->batch);
         return view('admin.materials.show', compact('material', 'canManage'));
     }

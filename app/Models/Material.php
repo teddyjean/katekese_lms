@@ -67,4 +67,9 @@ class Material extends Model
     {
         return $this->hasMany(MaterialAssessment::class);
     }
+
+    public function messages()
+    {
+        return $this->hasMany(MaterialMessage::class)->orderBy('created_at');
+    }
 }

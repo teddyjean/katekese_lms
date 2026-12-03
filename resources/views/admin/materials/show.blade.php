@@ -27,8 +27,8 @@
     @endif
 </div>
 
-{{-- Tugas & Test Terkait --}}
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mb-5">
+{{-- Tugas, Test & Diskusi Terkait --}}
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mb-5">
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
         <h2 class="font-semibold text-gray-700 mb-3">Tugas Terkait</h2>
         @forelse($material->assignments as $assignment)
@@ -50,6 +50,14 @@
         @empty
             <p class="text-sm text-gray-400">Belum ada test terkait materi ini.</p>
         @endforelse
+    </div>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+        <h2 class="font-semibold text-gray-700 mb-3">Diskusi</h2>
+        <p class="text-sm text-gray-500 mb-3">{{ $material->messages_count }} pesan</p>
+        <a href="{{ route('admin.materials.diskusi.show', $material) }}"
+           class="inline-block text-sm font-medium text-blue-600 hover:text-blue-700">
+            Buka Diskusi &rarr;
+        </a>
     </div>
 </div>
 

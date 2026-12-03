@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\TestController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DeployController;
+use App\Http\Controllers\MaterialDiscussionController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\VerificationController;
@@ -107,6 +108,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'role:ka
     Route::resource('materials', MaterialController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
     Route::get('materials/{material}/penilaian', [MaterialAssessmentController::class, 'edit'])->name('materials.assessments.edit');
     Route::put('materials/{material}/penilaian', [MaterialAssessmentController::class, 'update'])->name('materials.assessments.update');
+    Route::get('materials/{material}/diskusi', [MaterialDiscussionController::class, 'show'])->name('materials.diskusi.show');
+    Route::post('materials/{material}/diskusi', [MaterialDiscussionController::class, 'store'])->name('materials.diskusi.store');
 
     // Tugas
     Route::resource('assignments', AssignmentController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
@@ -134,6 +137,8 @@ Route::prefix('peserta')->name('peserta.')->middleware(['auth', 'verified', 'rol
     // Materi
     Route::get('/materi', [PesertaMaterialController::class, 'index'])->name('materi.index');
     Route::get('/materi/{material}', [PesertaMaterialController::class, 'show'])->name('materi.show');
+    Route::get('/materi/{material}/diskusi', [MaterialDiscussionController::class, 'show'])->name('materi.diskusi.show');
+    Route::post('/materi/{material}/diskusi', [MaterialDiscussionController::class, 'store'])->name('materi.diskusi.store');
 
     // Tugas
     Route::get('/tugas', [PesertaAssignmentController::class, 'index'])->name('tugas.index');

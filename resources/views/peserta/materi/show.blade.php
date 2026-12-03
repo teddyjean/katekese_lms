@@ -19,6 +19,18 @@
     <p class="text-gray-500 text-sm mt-1">{{ $material->batch->name }}</p>
 </div>
 
+{{-- Diskusi --}}
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 max-w-4xl mb-5 flex items-center justify-between gap-4">
+    <div>
+        <h2 class="font-semibold text-gray-700">Diskusi Materi</h2>
+        <p class="text-sm text-gray-500 mt-0.5">{{ $material->messages_count }} pesan</p>
+    </div>
+    <a href="{{ route('peserta.materi.diskusi.show', $material) }}"
+       class="shrink-0 text-sm font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 px-4 py-2 rounded-xl transition-colors">
+        Buka Diskusi
+    </a>
+</div>
+
 {{-- Deskripsi --}}
 @if($material->description)
 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 max-w-4xl mb-5">

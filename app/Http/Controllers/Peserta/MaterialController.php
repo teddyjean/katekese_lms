@@ -25,6 +25,7 @@ class MaterialController extends Controller
     {
         $batchIds = auth()->user()->approvedBatchesAsPeserta()->pluck('batches.id');
         abort_unless($batchIds->contains($material->batch_id), 403);
+        $material->loadCount('messages');
         return view('peserta.materi.show', compact('material'));
     }
 }
